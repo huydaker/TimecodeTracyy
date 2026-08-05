@@ -1,0 +1,22 @@
+[Unit]
+Description=PyroTimecode Coordination Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pyrotimecode
+Group=pyrotimecode
+WorkingDirectory=/opt/pyrotimecode
+EnvironmentFile=/opt/pyrotimecode/.env
+ExecStart=/opt/pyrotimecode/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8091 --workers 1 --proxy-headers
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/pyrotimecode/data
+
+[Install]
+WantedBy=multi-user.target

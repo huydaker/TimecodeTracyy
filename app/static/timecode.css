@@ -1,0 +1,38 @@
+:root {
+  color-scheme: dark;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: #000;
+}
+* { box-sizing: border-box; }
+html, body, main { width: 100%; height: 100%; margin: 0; }
+body { overflow: hidden; background: #000; }
+main { display: grid; place-items: center; position: relative; }
+#clock {
+  color: #dcecff;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(3rem, 15vw, 15rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  user-select: none;
+}
+#clock.paused { color: #777; }
+#clock.holdover { color: #ffd166; }
+#clock.error { color: #ff4d4d; }
+#auth-panel {
+  position: fixed;
+  inset: auto 1rem 1rem 1rem;
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+}
+#auth-panel.hidden { display: none; }
+input, button {
+  border: 1px solid #333;
+  border-radius: .45rem;
+  background: #111;
+  color: #fff;
+  padding: .75rem 1rem;
+  font: inherit;
+}
+button { cursor: pointer; }
